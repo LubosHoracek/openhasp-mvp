@@ -114,7 +114,7 @@ esp_err_t hasp_log_init(void)
     usb_serial_jtag_driver_config_t usb_config = {
         .tx_buffer_size = 256,
         .rx_buffer_size = 256,
-#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0)
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 2, 0)
         .intr_priority = 0,
 #endif
     };

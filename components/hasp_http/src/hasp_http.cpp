@@ -69,7 +69,7 @@ static httpd_uri_t make_uri(
 #if CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT
         .ws_post_handshake_cb = nullptr,
 #endif
-#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0)
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 2, 0)
         .ws_control_handler = nullptr,
 #endif
 #endif

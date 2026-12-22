@@ -1,5 +1,6 @@
 #include "hasp_http.hpp"
 #include "esp_log.h"
+#include "esp_idf_version.h"
 #include "esp_random.h"
 
 #include <ArduinoJson.h>
@@ -67,6 +68,9 @@ static httpd_uri_t make_uri(
 #endif
 #if CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT
         .ws_post_handshake_cb = nullptr,
+#endif
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0)
+        .ws_control_handler = nullptr,
 #endif
 #endif
     };

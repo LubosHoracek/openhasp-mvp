@@ -252,7 +252,23 @@ void Hasp::from_jsonl_str(const char *topic, const char *value, size_t value_len
     }
 }
 
-void Hasp::from_lvfs_file(const char *topic, const char *path, HaspParseContext &ctx) {};
+/**
+ * @brief Queues an LVFS JSONL file (e.g. "L:/pages.jsonl") for streaming by the parser.
+ *
+ * Safe to call from any task: the LVGL lock is taken while the stream frame is pushed,
+ * the records are then parsed incrementally by the parser's LVGL timer.
+ * The `ctx` argument is unused; the parser's own LVGL-thread context drives parsing.
+ */
+void Hasp::from_lvfs_file(const char *topic, const char *path, HaspParseContext &ctx)
+{
+    (void)ctx;
+    HaspTaskParseContext lock_ctx;
+    HASP_LOCK_GUARD(lock_ctx, );
+
+    if (!parser.push_lvfs_file(path, topic, parser._context)) {
+        ESP_LOGW(TAG, "Could not queue LVFS file '%s'", path ? path : "(null)");
+    }
+}
 
 /* Queue processing */
 

@@ -7,7 +7,7 @@
   ],
   "idf.buildPath": "${workspaceFolder}/build",
   "idf.portWin": "COM4",
-  "idf.currentSetup": "/opt/esp/idf",
+  "idf.currentSetup": "/home/horacek/.espressif/v6.0/esp-idf",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32s3",
     "BSP_BOARD": "esp32_8048s043"

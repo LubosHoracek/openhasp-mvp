@@ -12,16 +12,19 @@ void ServiceManager::add(HaspService *svc)
 
 esp_err_t ServiceManager::startAll()
 {
+    // A service that fails to start (e.g. MQTT without a host) must not
+    // prevent the remaining services (e.g. FTP) from starting.
+    esp_err_t first_err = ESP_OK;
     for (auto *s : services_) {
         esp_err_t err = s->start();
         if (err != ESP_OK) {
             ESP_LOGE(TAG, "Failed to start %s: %s", s->name(), esp_err_to_name(err));
-            return err;
+            if (first_err == ESP_OK) first_err = err;
         } else {
             ESP_LOGI(TAG, "Started %s", s->name());
         }
     }
-    return ESP_OK;
+    return first_err;
 }
 
 esp_err_t ServiceManager::stopAll()

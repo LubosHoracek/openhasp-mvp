@@ -4,6 +4,7 @@
 #include <stdarg.h>
 #include "driver/uart.h"
 #include "esp_log.h"
+#include "esp_idf_version.h"
 #include "soc/soc_caps.h"
 
 #if SOC_USB_SERIAL_JTAG_SUPPORTED
@@ -113,6 +114,9 @@ esp_err_t hasp_log_init(void)
     usb_serial_jtag_driver_config_t usb_config = {
         .tx_buffer_size = 256,
         .rx_buffer_size = 256,
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0)
+        .intr_priority = 0,
+#endif
     };
     
     ret = usb_serial_jtag_driver_install(&usb_config);

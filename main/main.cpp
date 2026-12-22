@@ -162,6 +162,12 @@ extern "C" void app_main()
     app_ui_init();
     hasp.init();  // initialize fonts, styles, pages
 
+    // Build pages from /littlefs/pages.jsonl (e.g. uploaded via FTP); parsed asynchronously by the LVGL timer
+    {
+        HaspTaskParseContext ctx;
+        hasp.from_lvfs_file(nullptr, "L:/pages.jsonl", ctx);
+    }
+
     vTaskDelay(pdMS_TO_TICKS(500));  // debug
     hasp.pages.load("settings");     // load the settings page first to avoid a blank screen
 
@@ -172,6 +178,15 @@ extern "C" void app_main()
         vTaskDelay(pdMS_TO_TICKS(500));
     }
     ESP_LOGI(TAG, "IP: %s", wifi.getIp().c_str());
+
+    // FTP may fail at boot with ESP_ERR_NO_MEM while LVGL is still decoding images
+    // (internal RAM is tight). Retry a few times once the system has settled.
+    for (int i = 0; i < 10 && !ftp.isRunning(); i++)
+    {
+        vTaskDelay(pdMS_TO_TICKS(3000));
+        ESP_LOGW(TAG, "FTP not running, retrying (%d/10)", i + 1);
+        ftp.start();
+    }
 
     // Wait for the first NTP answer (max ~30 s)
     for (int i = 0; i < 60 && !time_svc.isSynced(); ++i) {

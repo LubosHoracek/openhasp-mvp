@@ -79,6 +79,9 @@ esp_err_t HaspFtp::start_backend()
     if (err != ESP_OK)
     {
         ESP_LOGE(TAG, "simple_ftp_start failed: %s", esp_err_to_name(err));
+        // Release the half-created server so isRunning() is false and a later retry can work
+        simple_ftp_stop(server_);
+        server_ = nullptr;
         return err;
     }
 

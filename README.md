@@ -24,6 +24,7 @@ Minimal Viable Project for openHASP testing
 - CYD ESP32-8040S070C (@fvanroie)
 - Makerfabs ESP32-S3 Parallel TFT 4.0" (@fvanroie)
 - Wireless-Tag WT32-SC01 Plus (@fvanroie)
+- [ESP32s3 Touch Lcd 7"](https://github.com/waveshareteam/waveshare_boards/tree/ea1460dd27fbe620810666b599d283141ce2b08b/boards/esp32_s3_touch_lcd_7/)
 
 ## Contributing
 

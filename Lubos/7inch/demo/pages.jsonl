@@ -128,3 +128,6 @@
 {"obj": "label", "x": 410, "y": 70, "w": 370, "text": "Supported objects:", "text_font": 24, "text_color": "#FFAC00", "id": 13}
 {"obj": "label", "x": 410, "y": 105, "w": 370, "text": "label, button, buttonmatrix, checkbox, switch, led, slider, bar, arc, arclabel, spinner, spinbox, roller, dropdown, textarea, keyboard, list, menu, msgbox, tabview, tileview, win, table, chart, scale, line, canvas, image, imagebutton, animimg, calendar, spangroup, object", "text_font": 14, "mode": "wrap", "id": 14}
 {"obj": "label", "x": 410, "y": 285, "w": 370, "text": "Styles: bg/border/radius/shadow/pad/opacity/line/arc, parts via suffix 10 = indicator, 20 = knob, 30 = items, 40 = selected, 50 = cursor.", "text_font": 14, "mode": "wrap", "text_color": "#9A9A9A", "id": 15}
+{"page": 11, "comment": "---------- Page 11: JPG test ----------"}
+{"obj": "img", "id": 10, "src": "L:/old_car.jpg", "x": 0, "y": 0, "auto_size": 1}
+{"obj": "img", "id": 11, "src": "L:/street_night.jpg", "x": 531, "y": 0, "auto_size": 1}

@@ -1,22 +1,26 @@
 {
   "C_Cpp.intelliSenseEngine": "default",
   "idf.extensionActivationMode": "always",
+  "cmake.configureOnOpen": false,
+  "cmake.configureOnEdit": false,
+  "cmake.automaticReconfigure": false,
   "idf.openOcdConfigs": [
     "interface/ftdi/esp_ftdi.cfg",
     "target/esp32s3.cfg"
   ],
-  "idf.buildPath": "${workspaceFolder}/build",
+  "idf.buildPath": "${workspaceFolder}/build/waveshare-esp32-s3-touch-lcd-7",
   "idf.portWin": "COM4",
-  "idf.currentSetup": "/home/horacek/.espressif/v6.0/esp-idf",
+  "idf.currentSetup": "/home/horacek/.espressif/v6.1.1/esp-idf",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32s3",
-    "BSP_BOARD": "esp32_8048s043"
+    "BSP_VENDOR": "waveshare",
+    "BSP_BOARD": "esp32_s3_touch_lcd_7"
   },
-  "clangd.path": "/opt/esp/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
+  "clangd.path": "/home/horacek/.espressif/tools/esp-clang/esp-20.1.1_20250829/esp-clang/bin/clangd",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=/workspaces/sample_project/build/wt32-sc01-plus-8mb"
+    "--compile-commands-dir=/home/horacek/Documents/development/openhasp-mvp-lubos/build/waveshare-esp32-s3-touch-lcd-7"
   ],
   "idf.flashType": "UART",
   "idf.port": "/dev/ttyACM0",

@@ -1,0 +1,4 @@
+version: "1.0"
+description: "Waveshare ESP32-S3 Touch LCD 7: mount LittleFS on the 'storage' partition"
+apply:
+  - ../../littlefs.yaml

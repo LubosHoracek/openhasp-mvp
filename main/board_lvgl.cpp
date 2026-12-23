@@ -537,6 +537,8 @@ esp_err_t board_lvgl_init(void)
     }
 
     esp_lv_adapter_config_t adapter_cfg = ESP_LV_ADAPTER_DEFAULT_CONFIG();
+    // The default 8 KB overflowed (TTF glyph rasterising, charts, calendar, ...): crash "stack overflow in task lvgl"
+    adapter_cfg.task_stack_size = 24 * 1024;
 
     ret = esp_lv_adapter_init(&adapter_cfg);
     if (ret != ESP_OK) {

@@ -142,11 +142,11 @@ extern "C" void app_main()
 
     {
         JsonDocument doc;
-        doc["mqtt"]["host"] = "YOUR_MQTT_BROKER";
+        doc["mqtt"]["host"] = "10.0.0.79";
         doc["mqtt"]["port"] = 1883;
-        doc["mqtt"]["user"] = "YOUR_USERNAME";
-        doc["mqtt"]["password"] = "YOUR_PASSWORD";
-        doc["mqtt"]["client_id"] = "YOUR_CLIENT_ID";
+        doc["mqtt"]["user"] = "";
+        doc["mqtt"]["password"] = "";
+        doc["mqtt"]["client_id"] = "openhasp";
         // mgr.set_config(doc.as<JsonObject>());
     }
 
@@ -160,16 +160,22 @@ extern "C" void app_main()
     }
 
     app_ui_init();
-    hasp.init();  // initialize fonts, styles, pages
 
-    // Build pages from /littlefs/pages.jsonl (e.g. uploaded via FTP); parsed asynchronously by the LVGL timer
+    // The LVGL task is already running (renders asynchronously), so all LVGL API
+    // calls from this task must be done under the adapter lock.
+    if (esp_lv_adapter_lock(-1) == ESP_OK) {
+        hasp.init();  // initialize fonts, styles, pages
+        esp_lv_adapter_unlock();
+    }
+
+    // Build pages from /littlefs/pages.jsonl (e.g. uploaded via FTP); parsed asynchronously by the LVGL timer.
+    // from_lvfs_file() takes the LVGL lock itself, so it must be called WITHOUT holding it.
     {
         HaspTaskParseContext ctx;
         hasp.from_lvfs_file(nullptr, "L:/pages.jsonl", ctx);
     }
 
     vTaskDelay(pdMS_TO_TICKS(500));  // debug
-    hasp.pages.load("settings");     // load the settings page first to avoid a blank screen
 
     mgr.startAll();  // wifi first, then http
 

@@ -2,6 +2,8 @@ idf_component_register(
     SRCS
         "src/Hasp.cpp"
         "src/HaspColors.cpp"
+        "src/HaspCompat.cpp"
+        "src/HaspCompatWidgets.cpp"
         "src/HaspFonts.cpp"
         "src/HaspObjects.cpp"
         "src/HaspPages.cpp"

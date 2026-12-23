@@ -1,3 +1,5 @@
 # Waveshare ESP32-S3-Touch-LCD-7 overrides (loaded last in the preset).
 # Internal RAM is scarce (WiFi + LVGL + images); let small malloc()s go to PSRAM.
-CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
+# Two software draw units each get their own thread; 32 KB of internal RAM per stack is too much here.
+CONFIG_LV_DRAW_THREAD_STACK_SIZE=16384

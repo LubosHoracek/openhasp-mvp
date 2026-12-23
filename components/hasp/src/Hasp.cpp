@@ -1,4 +1,5 @@
 #include "Hasp.hpp"
+#include "HaspCompat.hpp"
 #include "lvgl.h"
 #include <ArduinoJson.h>
 
@@ -150,6 +151,11 @@ bool Hasp::parse_json_object(const char *topic, JsonObjectConst json, HaspParseC
 
     if (json["skip"].as<bool>()) {
         return true;
+    }
+
+    // Classic openHASP 0.7 records ({"page":1}, {"obj":"btn","id":4,...}) have no "class"
+    if (hasp_compat_is_classic(json)) {
+        return hasp_compat_parse(*this, json, ctx);
     }
 
     const char *cls = json["class"] | "";

@@ -697,6 +697,7 @@ bool HaspObjects::json_to_property(lv_obj_t *obj,
                 ESP_LOGW(TAG, "Property not int");
                 return false;
             }
+            prop->num = value.as<int>();
             ESP_LOGD(TAG, "  * (0x%08" PRIX32 ") %s = %d", prop_id, name, prop->num);
             return true;
 

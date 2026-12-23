@@ -1,0 +1,130 @@
+{"page": 0, "comment": "---------- All pages ----------"}
+{"obj": "btn", "id": 1, "action": "prev", "x": 5, "y": 412, "w": 90, "h": 58, "bg_color": "#202020", "radius": 10, "text": "\ue04d", "text_color": "#C7BAA7", "text_font": 32}
+{"obj": "btn", "id": 2, "action": "home", "x": 100, "y": 412, "w": 90, "h": 58, "bg_color": "#202020", "radius": 10, "text": "\ue2dc", "text_color": "#C7BAA7", "text_font": 32}
+{"obj": "btn", "id": 3, "action": "next", "x": 195, "y": 412, "w": 90, "h": 58, "bg_color": "#202020", "radius": 10, "text": "\ue054", "text_color": "#C7BAA7", "text_font": 32}
+{"obj": "label", "id": 4, "x": 310, "y": 428, "w": 480, "text": "\ue75a Swipe left / right or use the buttons", "text_font": 20, "text_color": "#808080"}
+{"page": 1, "comment": "---------- Page 1: Basics ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "1/10  Basics", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "label, button, checkbox, switch, led, object (container)", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "label", "x": 20, "y": 80, "w": 240, "text": "Label \u2013 normal text, \u010desky: P\u0159\u00edli\u0161 \u017elou\u0165ou\u010dk\u00fd k\u016f\u0148", "text_font": 20, "mode": "wrap", "h": 60, "id": 11}
+{"obj": "label", "x": 20, "y": 150, "w": 240, "h": 26, "text": "A long label that scrolls around in circular mode so it fits.", "text_font": 20, "mode": "circular", "id": 12}
+{"obj": "label", "x": 20, "y": 185, "w": 240, "h": 26, "text": "A long label that is cut with dots at the end of the line", "text_font": 20, "mode": "dot", "id": 13}
+{"obj": "label", "x": 20, "y": 220, "w": 240, "text": "#ff4040 red# #40ff40 green# #4080ff blue#", "text_font": 20, "recolor": true, "id": 14}
+{"obj": "btn", "x": 290, "y": 80, "w": 150, "h": 50, "text": "Button", "text_font": 24, "bg_color": "#2A4F8F", "radius": 8, "id": 15}
+{"obj": "btn", "x": 290, "y": 140, "w": 150, "h": 50, "text": "Checkable", "text_font": 24, "checkable": true, "val": 1, "bg_color": "#444444", "radius": 25, "id": 16}
+{"obj": "btn", "x": 290, "y": 200, "w": 150, "h": 50, "text": "\ue6e8 Light", "text_font": 24, "bg_color": "#000000", "border_color": "#FFAC00", "border_width": 2, "radius": 12, "shadow_width": 12, "shadow_color": "#FFAC00", "id": 17}
+{"obj": "checkbox", "x": 290, "y": 275, "w": 200, "text": "Checkbox", "text_font": 24, "id": 18}
+{"obj": "checkbox", "x": 290, "y": 315, "w": 200, "text": "Checked", "text_font": 24, "checked": true, "id": 19}
+{"obj": "switch", "x": 470, "y": 275, "w": 64, "h": 32, "val": 1, "id": 20}
+{"obj": "switch", "x": 470, "y": 320, "w": 64, "h": 32, "val": 0, "id": 21}
+{"obj": "led", "x": 580, "y": 90, "w": 40, "h": 40, "color": "#FF3030", "brightness": 255, "val": 1, "id": 22}
+{"obj": "led", "x": 630, "y": 90, "w": 40, "h": 40, "color": "#30FF30", "brightness": 150, "val": 1, "id": 23}
+{"obj": "led", "x": 680, "y": 90, "w": 40, "h": 40, "color": "#3080FF", "brightness": 255, "val": 0, "id": 24}
+{"obj": "label", "x": 580, "y": 140, "w": 200, "text": "LED red / green dim / blue off", "text_font": 14, "id": 25}
+{"obj": "object", "id": 90, "x": 580, "y": 185, "w": 190, "h": 130, "bg_color": "#1B2B3B", "border_color": "#4C9AFF", "border_width": 2, "radius": 20}
+{"obj": "label", "x": 15, "y": 40, "w": 150, "text": "Object container", "text_font": 20, "parent": 90, "id": 27}
+{"obj": "btn", "x": 15, "y": 75, "w": 120, "h": 36, "text": "inside", "text_font": 20, "parent": 90, "radius": 6, "id": 28}
+{"page": 2, "comment": "---------- Page 2: Values ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "2/10  Values", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "slider (3 modes), bar (3 variants), arc, spinner, spinbox", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "slider", "x": 20, "y": 90, "w": 300, "h": 20, "min": 0, "max": 100, "val": 40, "bg_color10": "#FFAC00", "bg_color20": "#FFFFFF", "id": 11}
+{"obj": "label", "x": 20, "y": 65, "w": 300, "text": "slider", "text_font": 14, "id": 12}
+{"obj": "slider", "x": 20, "y": 150, "w": 300, "h": 20, "min": 0, "max": 100, "start": 20, "val": 70, "mode": "range", "id": 13}
+{"obj": "label", "x": 20, "y": 125, "w": 300, "text": "slider (range mode)", "text_font": 14, "id": 14}
+{"obj": "slider", "x": 20, "y": 210, "w": 300, "h": 20, "min": -50, "max": 50, "val": -20, "mode": "symmetrical", "id": 15}
+{"obj": "label", "x": 20, "y": 185, "w": 300, "text": "slider (symmetrical)", "text_font": 14, "id": 16}
+{"obj": "bar", "x": 20, "y": 270, "w": 300, "h": 20, "min": 0, "max": 100, "val": 60, "bg_color10": "#40C060", "id": 17}
+{"obj": "label", "x": 20, "y": 245, "w": 300, "text": "bar", "text_font": 14, "id": 18}
+{"obj": "bar", "x": 20, "y": 330, "w": 300, "h": 20, "min": 0, "max": 100, "start": 25, "val": 80, "mode": "range", "bg_color10": "#C06040", "id": 19}
+{"obj": "label", "x": 20, "y": 305, "w": 300, "text": "bar (range)", "text_font": 14, "id": 20}
+{"obj": "bar", "x": 345, "y": 90, "w": 24, "h": 250, "min": 0, "max": 100, "val": 75, "bg_color10": "#4080FF", "id": 21}
+{"obj": "label", "x": 330, "y": 345, "w": 100, "text": "vertical bar", "text_font": 14, "id": 22}
+{"obj": "arc", "x": 420, "y": 80, "w": 170, "h": 170, "min": 0, "max": 100, "val": 65, "arc_width": 14, "arc_width10": 14, "arc_color10": "#FFAC00", "id": 23}
+{"obj": "label", "x": 440, "y": 255, "w": 150, "text": "arc (drag it)", "text_font": 14, "id": 24}
+{"obj": "arc", "x": 610, "y": 80, "w": 150, "h": 150, "min": 0, "max": 100, "val": 30, "bg_start": 180, "bg_end": 360, "rotation": 0, "arc_width": 12, "arc_width10": 12, "arc_color10": "#40C060", "id": 25}
+{"obj": "label", "x": 620, "y": 235, "w": 150, "text": "arc 180\u00b0 gauge", "text_font": 14, "id": 26}
+{"obj": "spinner", "x": 430, "y": 290, "w": 80, "h": 80, "duration": 1200, "arc": 90, "arc_width": 8, "arc_width10": 8, "id": 27}
+{"obj": "spinbox", "x": 540, "y": 300, "w": 130, "min": 0, "max": 9999, "val": 250, "digits": 4, "step": 10, "text_font": 24, "id": 28}
+{"obj": "label", "x": 540, "y": 345, "w": 200, "text": "spinbox", "text_font": 14, "id": 29}
+{"page": 3, "comment": "---------- Page 3: Selectors ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "3/10  Selectors", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "roller, dropdown, buttonmatrix, textarea", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "roller", "x": 20, "y": 80, "w": 150, "options": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "rows": 4, "selected": 2, "text_font": 20, "id": 11}
+{"obj": "roller", "x": 190, "y": 80, "w": 150, "options": "Jan\nFeb\nMar\nApr\nMay\nJun", "infinite": true, "rows": 4, "text_font": 20, "id": 12}
+{"obj": "label", "x": 20, "y": 215, "w": 320, "text": "roller (normal / infinite)", "text_font": 14, "id": 13}
+{"obj": "dropdown", "x": 20, "y": 250, "w": 200, "options": ["Apple", "Banana", "Cherry", "Date"], "selected": 1, "text_font": 20, "id": 14}
+{"obj": "dropdown", "x": 240, "y": 250, "w": 100, "options": ["One", "Two", "Three"], "dir": "up", "text_font": 20, "text": "Up", "id": 15}
+{"obj": "dropdown", "x": 20, "y": 305, "w": 200, "options": ["Sofa", "Table", "Lamp"], "dir": "right", "text_font": 20, "text": "Right", "id": 16}
+{"obj": "buttonmatrix", "x": 370, "y": 80, "w": 410, "h": 190, "options": ["1", "2", "3", "\n", "4", "5", "6", "\n", "7", "8", "9", "\n", "\ue335", "0", "OK"], "text_font": 24, "checkable": false, "id": 17}
+{"obj": "label", "x": 370, "y": 275, "w": 400, "text": "buttonmatrix", "text_font": 14, "id": 18}
+{"obj": "textarea", "x": 370, "y": 305, "w": 410, "h": 46, "one_line": true, "placeholder": "Tap and type (use page 4 keyboard)", "text_font": 20, "id": 19}
+{"obj": "textarea", "x": 370, "y": 360, "w": 200, "h": 40, "one_line": true, "password": true, "text": "secret", "text_font": 20, "id": 20}
+{"obj": "textarea", "x": 580, "y": 360, "w": 200, "h": 40, "one_line": true, "max_length": 6, "placeholder": "max 6", "text_font": 20, "id": 21}
+{"page": 4, "comment": "---------- Page 4: Text ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "4/10  Text", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "textarea + keyboard, spangroup, arclabel", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "textarea", "id": 10, "x": 20, "y": 70, "w": 340, "h": 130, "placeholder": "Type here\u2026 \u010de\u0161tina", "text_font": 20}
+{"obj": "spangroup", "x": 380, "y": 70, "w": 230, "h": 130, "mode": "break", "spans": [{"text": "Span ", "color": "#FFAC00", "font": 24}, {"text": "group ", "color": "#40C060", "font": 20}, {"text": "with underline ", "underline": true, "color": "#4080FF"}, {"text": "and strike", "strike": true, "color": "#FF4040"}], "id": 12}
+{"obj": "arclabel", "x": 630, "y": 60, "w": 160, "h": 150, "text": "ARC LABEL TEXT", "radius": 65, "angle_start": 200, "angle_size": 140, "text_font": 20, "text_color": "#FFAC00", "id": 13}
+{"obj": "keyboard", "x": 20, "y": 212, "w": 760, "h": 190, "textarea": 10, "mode": "lower", "id": 14}
+{"page": 5, "comment": "---------- Page 5: Charts & table ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "5/10  Charts & table", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "chart (line, bar, scatter), table", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "chart", "x": 20, "y": 70, "w": 370, "h": 160, "chart_type": "line", "points": 10, "min": 0, "max": 100, "hdiv": 3, "vdiv": 5, "series": [{"color": "#FFAC00", "values": [10, 35, 20, 60, 45, 80, 55, 70, 40, 90]}, {"color": "#4080FF", "values": [50, 40, 60, 30, 70, 45, 20, 35, 60, 25]}], "id": 11}
+{"obj": "chart", "x": 410, "y": 70, "w": 370, "h": 160, "chart_type": "bar", "points": 6, "min": 0, "max": 100, "hdiv": 3, "vdiv": 0, "series": [{"color": "#40C060", "values": [30, 55, 80, 45, 65, 90]}, {"color": "#C06040", "values": [20, 40, 60, 35, 50, 70]}], "id": 12}
+{"obj": "chart", "x": 20, "y": 245, "w": 250, "h": 155, "chart_type": "scatter", "points": 8, "min": 0, "max": 100, "series": [{"color": "#FF40A0", "values": [[10, 20], [25, 60], [40, 35], [55, 80], [70, 45], [85, 90], [95, 30], [60, 10]]}], "id": 13}
+{"obj": "table", "x": 290, "y": 245, "w": 490, "h": 155, "rows": 4, "cols": 3, "col_widths": [170, 160, 160], "cells": [["Room", "Temp", "Light"], ["Living", "21.5 \u00b0C", "On"], ["Kitchen", "23.0 \u00b0C", "Off"], ["Garage", "12.8 \u00b0C", "Off"]], "text_font": 20, "id": 14}
+{"page": 6, "comment": "---------- Page 6: Scale, line, canvas, image ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "6/10  Scale, line, canvas, image", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "scale (round + linear), line, canvas, image", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "scale", "x": 20, "y": 80, "w": 200, "h": 200, "mode": "round_inner", "min": 0, "max": 100, "ticks": 21, "major": 5, "labels": true, "angle_range": 270, "rotation": 135, "needle": {"value": 65, "length": 70, "width": 5, "color": "#FFAC00"}, "text_font": 14, "id": 11}
+{"obj": "scale", "x": 250, "y": 90, "w": 300, "h": 50, "mode": "horizontal_bottom", "min": 0, "max": 50, "ticks": 26, "major": 5, "labels": true, "text_font": 14, "id": 12}
+{"obj": "scale", "x": 250, "y": 170, "w": 70, "h": 210, "mode": "vertical_right", "min": 0, "max": 100, "ticks": 21, "major": 5, "labels": true, "text_font": 14, "id": 13}
+{"obj": "line", "x": 345, "y": 180, "points": [[0, 40], [40, 0], [80, 40], [120, 0], [160, 40], [200, 0]], "line_width": 5, "line_color": "#40C060", "line_rounded": true, "id": 14}
+{"obj": "canvas", "x": 345, "y": 250, "w": 200, "h": 130, "fill": "#101830", "rects": [[10, 10, 60, 40, "#FFAC00"], [80, 30, 50, 50, "#4080FF"]], "circles": [[160, 40, 24, "#FF4040"], [40, 95, 18, "#40C060"]], "lines": [[0, 129, 199, 60, "#FFFFFF"], [0, 60, 199, 129, "#808080"]], "id": 15}
+{"obj": "image", "x": 600, "y": 90, "src": "L:/demo_logo.png", "id": 16}
+{"obj": "image", "x": 600, "y": 225, "src": "L:/demo_logo.png", "zoom": 128, "id": 17}
+{"obj": "image", "x": 680, "y": 225, "src": "L:/demo_logo.png", "angle": 30, "zoom": 180, "id": 18}
+{"obj": "label", "x": 590, "y": 370, "w": 200, "text": "image / zoom / rotate", "text_font": 14, "id": 19}
+{"page": 7, "comment": "---------- Page 7: Containers ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "7/10  Containers", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "tabview, tileview, window", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "tabview", "id": 90, "x": 20, "y": 70, "w": 380, "h": 330, "tabs": ["General", "Audio", "About"], "tab_size": 40, "text_font": 20}
+{"obj": "label", "x": 10, "y": 10, "w": 300, "text": "First tab content", "text_font": 20, "parent": 90, "tab": 0, "id": 12}
+{"obj": "switch", "x": 10, "y": 50, "w": 64, "h": 32, "val": 1, "parent": 90, "tab": 0, "id": 13}
+{"obj": "slider", "x": 10, "y": 40, "w": 280, "h": 18, "val": 55, "parent": 90, "tab": 1, "id": 14}
+{"obj": "label", "x": 10, "y": 10, "w": 300, "text": "Volume", "text_font": 20, "parent": 90, "tab": 1, "id": 15}
+{"obj": "label", "x": 10, "y": 10, "w": 320, "text": "openHASP \u2013 LVGL 9.5", "text_font": 20, "parent": 90, "tab": 2, "id": 16}
+{"obj": "tileview", "id": 91, "x": 420, "y": 70, "w": 360, "h": 140, "tiles": 3, "bg_color": "#1B2B3B"}
+{"obj": "label", "x": 20, "y": 50, "w": 300, "text": "Tile 1 \u2013 swipe inside \u2192", "text_font": 24, "parent": 91, "tile": 0, "id": 18}
+{"obj": "label", "x": 20, "y": 50, "w": 300, "text": "Tile 2 \u2013 \u2190 or \u2192", "text_font": 24, "parent": 91, "tile": 1, "id": 19}
+{"obj": "label", "x": 20, "y": 50, "w": 300, "text": "Tile 3 \u2013 last tile", "text_font": 24, "parent": 91, "tile": 2, "id": 20}
+{"obj": "win", "id": 92, "x": 420, "y": 225, "w": 360, "h": 175, "title": "Window", "buttons": ["settings", "close"], "text_font": 20}
+{"obj": "label", "x": 10, "y": 10, "w": 300, "text": "Content of the window", "text_font": 20, "parent": 92, "id": 22}
+{"obj": "btn", "x": 10, "y": 50, "w": 140, "h": 40, "text": "Action", "text_font": 20, "parent": 92, "id": 23}
+{"page": 8, "comment": "---------- Page 8: List & menu ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "8/10  List & menu", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "list (symbols + headers), menu (pages + links)", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "list", "x": 20, "y": 70, "w": 260, "h": 330, "text_font": 20, "items": [{"header": "Devices"}, {"icon": "power", "text": "Power"}, {"icon": "wifi", "text": "Wi-Fi"}, {"icon": "bluetooth", "text": "Bluetooth"}, {"header": "Media"}, {"icon": "audio", "text": "Audio"}, {"icon": "video", "text": "Video"}, {"icon": "image", "text": "Images"}, {"icon": "dir", "text": "Files"}], "id": 11}
+{"obj": "menu", "x": 300, "y": 70, "w": 480, "h": 330, "text_font": 20, "pages": [{"title": "Main menu", "items": ["Settings page", {"text": "Network  >", "link": 1}, {"text": "Display  >", "link": 2}, "About"]}, {"title": "Network", "items": ["SSID: Home", "IP: 10.0.0.114", "MQTT: off"]}, {"title": "Display", "items": ["Brightness", "Rotation", "Theme: dark"]}], "id": 12}
+{"page": 9, "comment": "---------- Page 9: Calendar, images, animation ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "9/10  Calendar, images, animation", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "calendar, animimg, imagebutton, image", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "calendar", "x": 20, "y": 70, "w": 330, "h": 330, "today": [2026, 12, 23], "shown": [2026, 12], "header": "arrow", "highlight": [[2026, 12, 24], [2026, 12, 31]], "text_font": 14, "id": 11}
+{"obj": "animimg", "x": 400, "y": 90, "w": 64, "h": 64, "frames": ["L:/demo_f1.png", "L:/demo_f2.png", "L:/demo_f3.png", "L:/demo_f4.png"], "duration": 1200, "id": 12}
+{"obj": "label", "x": 400, "y": 165, "w": 200, "text": "animimg", "text_font": 14, "id": 13}
+{"obj": "imagebutton", "x": 500, "y": 90, "w": 120, "h": 56, "src_released": "L:/demo_btn_rel.png", "src_pressed": "L:/demo_btn_prs.png", "src_disabled": "L:/demo_btn_dis.png", "id": 14}
+{"obj": "imagebutton", "x": 640, "y": 90, "w": 120, "h": 56, "src_released": "L:/demo_btn_rel.png", "src_pressed": "L:/demo_btn_prs.png", "enabled": false, "src_disabled": "L:/demo_btn_dis.png", "id": 15}
+{"obj": "label", "x": 500, "y": 165, "w": 270, "text": "imagebutton (normal / disabled)", "text_font": 14, "id": 16}
+{"obj": "image", "x": 400, "y": 230, "src": "L:/demo_logo.png", "zoom": 200, "id": 17}
+{"obj": "image", "x": 560, "y": 230, "src": "L:/demo_logo.png", "angle": 90, "id": 18}
+{"obj": "image", "x": 680, "y": 250, "src": "sym:wifi", "image_recolor": "#4080FF", "zoom": 512, "id": 19}
+{"obj": "label", "x": 400, "y": 385, "w": 380, "text": "image: zoom, rotate, symbol", "text_font": 14, "id": 20}
+{"page": 10, "comment": "---------- Page 10: Messages & summary ----------"}
+{"obj": "label", "id": 100, "x": 20, "y": 6, "w": 760, "text": "10/10  Messages & summary", "text_font": 32, "text_color": "#FFAC00"}
+{"obj": "label", "id": 101, "x": 20, "y": 44, "w": 760, "text": "msgbox, plus the list of everything supported", "text_font": 14, "text_color": "#9A9A9A"}
+{"obj": "msgbox", "x": 20, "y": 70, "w": 360, "title": "Message box", "text": "A message box with footer buttons \u2013 the tabs and buttons are real widgets.", "buttons": ["Apply", "Cancel"], "text_font": 20, "id": 11}
+{"obj": "msgbox", "x": 20, "y": 250, "w": 360, "title": "With close button", "text": "Closable message box.", "close": true, "text_font": 20, "id": 12}
+{"obj": "label", "x": 410, "y": 70, "w": 370, "text": "Supported objects:", "text_font": 24, "text_color": "#FFAC00", "id": 13}
+{"obj": "label", "x": 410, "y": 105, "w": 370, "text": "label, button, buttonmatrix, checkbox, switch, led, slider, bar, arc, arclabel, spinner, spinbox, roller, dropdown, textarea, keyboard, list, menu, msgbox, tabview, tileview, win, table, chart, scale, line, canvas, image, imagebutton, animimg, calendar, spangroup, object", "text_font": 14, "mode": "wrap", "id": 14}
+{"obj": "label", "x": 410, "y": 285, "w": 370, "text": "Styles: bg/border/radius/shadow/pad/opacity/line/arc, parts via suffix 10 = indicator, 20 = knob, 30 = items, 40 = selected, 50 = cursor.", "text_font": 14, "mode": "wrap", "text_color": "#9A9A9A", "id": 15}

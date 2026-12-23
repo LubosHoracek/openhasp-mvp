@@ -11,6 +11,7 @@ class Hasp;
  *
  * Classic records look like `{"page":1}` (select/create page), `{"obj":"btn","id":4,"x":5,...}`
  * (object on the current page) and `page 0` = objects shown on every page.
+ * `"obj"` is only required to create an object. Updates need just page + id: `{"page":1,"id":4,"text":"Hi"}`.
  * They carry no `"class"` key, which the native parser requires.
  *
  * @return `true` when the record was recognised as classic format (handled, even if only partially),

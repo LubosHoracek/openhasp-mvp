@@ -147,7 +147,7 @@ extern "C" void app_main()
         doc["mqtt"]["user"] = "";
         doc["mqtt"]["password"] = "";
         doc["mqtt"]["client_id"] = "openhasp";
-        // mgr.set_config(doc.as<JsonObject>());
+        mgr.set_config(doc.as<JsonObject>());
     }
 
     {

@@ -402,6 +402,27 @@ lv_style_selector_t split_part(const char *key, std::string &base)
     return LV_PART_MAIN;
 }
 
+// Resolves the generic "color" property to the style that makes up the visible color of the widget
+void map_main_color(const char *cls, std::string &base, lv_style_selector_t &part)
+{
+    if (!strcmp(cls, "button") || !strcmp(cls, "object")) {
+        base = "bg_color";
+    } else if (!strcmp(cls, "slider") || !strcmp(cls, "bar")) {
+        base = "bg_color";
+        part = LV_PART_INDICATOR;
+    } else if (!strcmp(cls, "switch")) {
+        base = "bg_color";
+        part = (lv_style_selector_t)LV_PART_INDICATOR | (lv_style_selector_t)LV_STATE_CHECKED;
+    } else if (!strcmp(cls, "arc") || !strcmp(cls, "spinner")) {
+        base = "arc_color";
+        part = LV_PART_INDICATOR;
+    } else if (!strcmp(cls, "line")) {
+        base = "line_color";
+    } else {
+        base = "text_color";
+    }
+}
+
 bool scroll_disabled_for(const char *cls)
 {
     static const char *const list[] = { "button", "label", "checkbox", "switch", "led", "image", "imagebutton",
@@ -430,25 +451,38 @@ bool hasp_compat_is_classic(JsonObjectConst json)
 {
     if (!json["class"].isNull())
         return false;
-    return json["obj"].is<const char *>() || !json["page"].isNull();
+    return json["obj"].is<const char *>() || !json["page"].isNull() || !json["id"].isNull();
 }
 
 bool hasp_compat_parse(Hasp &hasp, JsonObjectConst json, HaspParseContext &ctx)
 {
-    /* ---- page record: {"page":N} ---- */
-    if (!json["obj"].is<const char *>()) {
+    const char *obj_type = json["obj"].as<const char *>();  // nullptr when absent
+
+    /* ---- page selection: {"page":N}, alone or as part of an object record ---- */
+    if (!json["page"].isNull()) {
         const int num = json["page"].as<int>();
-        lv_obj_t *page = get_or_create_page(hasp, num);
-        ctx.current_page = page;
-        return page != nullptr;
+        const bool update_only = !obj_type && !json["id"].isNull();
+        drop_invalid_pages();
+        if (update_only && num != 0 && !g_pages.count(num)) {
+            // An update must not create an empty page because of a wrong number
+            ESP_LOGW(TAG, "Page %d does not exist, update of id %d ignored", num, json["id"].as<int>());
+            return false;
+        }
+        ctx.current_page = get_or_create_page(hasp, num);
+        if (!ctx.current_page)
+            return false;
     }
+    if (!obj_type && json["id"].isNull())
+        return true;  // plain page record
 
     /* ---- object record ---- */
-    const char *obj_type = json["obj"].as<const char *>();
-    const char *cls = compat_class_name(obj_type);
-    if (!cls) {
-        ESP_LOGW(TAG, "Unsupported object type '%s'", obj_type);
-        return false;
+    const char *cls = nullptr;
+    if (obj_type) {
+        cls = compat_class_name(obj_type);
+        if (!cls) {
+            ESP_LOGW(TAG, "Unsupported object type '%s'", obj_type);
+            return false;
+        }
     }
 
     if (ctx.current_page == nullptr)
@@ -477,6 +511,14 @@ bool hasp_compat_parse(Hasp &hasp, JsonObjectConst json, HaspParseContext &ctx)
 
     bool created = false;
     lv_obj_t *obj = lv_obj_find_by_name(page, name);
+    if (!cls) {
+        // "obj" is only needed to create an object; page + id identify an existing one
+        cls = obj ? (const char *)lv_obj_get_user_data(obj) : nullptr;
+        if (!cls) {
+            ESP_LOGW(TAG, "%s does not exist (\"obj\" is required to create it)", name);
+            return false;
+        }
+    }
     if (obj && (!lv_obj_get_user_data(obj) || strcmp((const char *)lv_obj_get_user_data(obj), cls) != 0)) {
         // Same page/id used for two different widget types: skip instead of treating one as the other
         ESP_LOGW(TAG, "%s already exists as a different widget, ignoring '%s' (duplicate id?)", name, cls);
@@ -524,8 +566,19 @@ bool hasp_compat_parse(Hasp &hasp, JsonObjectConst json, HaspParseContext &ctx)
         if (!strcmp(key, "value_color")) { has_value_color = hasp.colors.fromJson(v, value_color); continue; }
 
         std::string base;
-        const lv_style_selector_t part = split_part(key, base);
+        lv_style_selector_t part = split_part(key, base);
         lv_color_t color;
+
+        // "color" = the main color of the widget (led handles its own)
+        if (base == "color" && strcmp(cls, "led") != 0)
+            map_main_color(cls, base, part);
+
+        const bool is_color =
+            base == "color" || (base.size() > 6 && base.compare(base.size() - 6, 6, "_color") == 0);
+        if (is_color && !hasp.colors.fromJson(v, color)) {
+            ESP_LOGW(TAG, "%s: invalid color for '%s' (use a name, #RGB or #RRGGBB)", name, key);
+            continue;
+        }
 
         if (base == "x") lv_obj_set_x(obj, v.as<int>());
         else if (base == "y") lv_obj_set_y(obj, v.as<int>());
@@ -638,6 +691,7 @@ bool hasp_compat_parse(Hasp &hasp, JsonObjectConst json, HaspParseContext &ctx)
     compat_setup_widget(hasp, cls, obj, json, page, page_id, created);
 
     if (act != 0) {
+        lv_obj_remove_event_cb(obj, action_cb);  // an update replaces the action instead of adding another one
         lv_obj_add_event_cb(obj, action_cb, LV_EVENT_CLICKED, (void *)act);
     }
 

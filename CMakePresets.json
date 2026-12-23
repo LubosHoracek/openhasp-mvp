@@ -2353,7 +2353,8 @@
         "SDKCONFIG_DEFAULTS": "configs/sdkconfig.defaults;configs/sdkconfig.defaults.esp32s3;configs/psram/sdkconfig.defaults.esp32s3.octal;components/gen_bmgr_codes/board_manager.defaults;configs/partitions/sdkconfig.defaults.8mb-large-app;configs/sdkconfig.defaults.waveshare-lcd-7"
       },
       "environment": {
-        "BSP_BOARD": "esp32_s3_touch_lcd_7"
+        "BSP_BOARD": "esp32_s3_touch_lcd_7",
+        "BSP_AMEND": "components/board_overlays/waveshare__waveshare_boards/lcd_7"
       }
     }
   ]

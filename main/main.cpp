@@ -140,6 +140,7 @@ extern "C" void app_main()
         // mgr.set_config(doc.as<JsonObject>());
     }
 
+    // First-run defaults only: settings changed later (e.g. in the web UI) are kept
     {
         JsonDocument doc;
         doc["mqtt"]["host"] = "10.0.0.79";
@@ -147,7 +148,7 @@ extern "C" void app_main()
         doc["mqtt"]["user"] = "";
         doc["mqtt"]["password"] = "";
         doc["mqtt"]["client_id"] = "openhasp";
-        mgr.set_config(doc.as<JsonObject>());
+        mgr.set_defaults(doc.as<JsonObject>());
     }
 
     {
@@ -156,7 +157,7 @@ extern "C" void app_main()
         doc["time"]["server2"] = "time.nist.gov";
         doc["time"]["tz"] = "CET-1CEST,M3.5.0,M10.5.0/3";
         doc["time"]["interval"] = 60;  // minutes
-        mgr.set_config(doc.as<JsonObject>());
+        mgr.set_defaults(doc.as<JsonObject>());
     }
 
     app_ui_init();
@@ -187,7 +188,7 @@ extern "C" void app_main()
 
     // FTP may fail at boot with ESP_ERR_NO_MEM while LVGL is still decoding images
     // (internal RAM is tight). Retry a few times once the system has settled.
-    for (int i = 0; i < 10 && !ftp.isRunning(); i++)
+    for (int i = 0; i < 10 && ftp.isEnabled() && !ftp.isRunning(); i++)
     {
         vTaskDelay(pdMS_TO_TICKS(3000));
         ESP_LOGW(TAG, "FTP not running, retrying (%d/10)", i + 1);

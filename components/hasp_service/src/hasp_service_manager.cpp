@@ -63,3 +63,13 @@ esp_err_t ServiceManager::set_config(JsonObjectConst obj)
     }
     return ESP_OK;
 }
+
+esp_err_t ServiceManager::set_defaults(JsonObjectConst obj)
+{
+    for (auto *s : services_) {
+        if (obj[s->name()].is<JsonObjectConst>() && !s->has_stored_config()) {
+            s->set_config(obj);
+        }
+    }
+    return ESP_OK;
+}

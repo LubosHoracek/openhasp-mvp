@@ -5,6 +5,8 @@
 #include "hasp_service_manager.hpp"
 #include "simple_ftp_server.h"
 
+#include <mutex>
+
 class HaspFtp : public HaspService {
 public:
     explicit HaspFtp(ServiceManager& mgr) : mgr_(mgr) {
@@ -23,9 +25,12 @@ public:
     const char* name() const override { return "ftp"; }
     bool isRunning() const override;
 
-    // For now we keep ftp config empty / unused
-    esp_err_t get_config(JsonObject obj) const override { return ESP_OK; }
-    esp_err_t set_config(JsonObjectConst obj) override { return ESP_OK; }
+    /** Off unless switched on in the configuration: FTP uses a fixed, well-known login. */
+    bool isEnabled() const;
+
+    /** {"ftp": {"enabled": bool}} takes effect immediately; "running" is read-only */
+    esp_err_t get_config(JsonObject obj) const override;
+    esp_err_t set_config(JsonObjectConst obj) override;
 
 protected:
     esp_err_t start_backend() override;
@@ -38,6 +43,7 @@ private:
     ServiceManager& mgr_;
     simple_ftp_config_t cfg_;
     simple_ftp_handle_t server_ = nullptr;
+    std::mutex mutex_;  // start/stop come from the main, event loop and httpd tasks
 
     static void hasp_event_handler(
         void* arg,

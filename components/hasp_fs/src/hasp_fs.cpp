@@ -29,7 +29,7 @@ esp_err_t hasp_fs_get_info(const char *mount_point, uint64_t *total, uint64_t *u
     else if (strcmp(mount_point, "/littlefs") == 0)
     {
         size_t t = 0, u = 0;
-        esp_err_t err = esp_littlefs_info("littlefs", &t, &u);
+        esp_err_t err = esp_littlefs_info("storage", &t, &u);
         if (err == ESP_OK)
         {
             if (total)

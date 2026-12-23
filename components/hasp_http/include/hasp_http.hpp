@@ -63,9 +63,29 @@ class HaspHttp : public HaspService {
 
     static void hasp_event_handler(void *arg, esp_event_base_t base, int32_t id, void *event_data);
 
+    // Login (single password, stored as salted PBKDF2 hash)
+    bool has_password() const;
+    bool check_password(const char *password) const;
+    esp_err_t store_password(const char *password) const;
+    static bool read_json(httpd_req_t *req, JsonDocument &doc);
+
+    static esp_err_t index_get_handler(httpd_req_t *req);
+    static esp_err_t status_get_handler(httpd_req_t *req);
+    static esp_err_t setup_post_handler(httpd_req_t *req);
+    static esp_err_t login_post_handler(httpd_req_t *req);
+    static esp_err_t logout_post_handler(httpd_req_t *req);
+    static esp_err_t password_post_handler(httpd_req_t *req);
+    static esp_err_t restart_post_handler(httpd_req_t *req);
+
+    // Files in the root of /littlefs
+    static esp_err_t files_get_handler(httpd_req_t *req);
+    static esp_err_t file_get_handler(httpd_req_t *req);
+    static esp_err_t file_put_handler(httpd_req_t *req);
+    static esp_err_t file_delete_handler(httpd_req_t *req);
+
     static esp_err_t create_session(httpd_req_t *req);
     static void clear_session(Session &session);
-    static esp_err_t authenticate_request(httpd_req_t *req);
+    static esp_err_t authenticate_request(httpd_req_t *req, Session **found = nullptr);
     static esp_err_t require_auth(httpd_req_t *req);
 
     static esp_err_t config_get_handler(httpd_req_t *req);

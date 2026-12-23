@@ -58,6 +58,9 @@ public:
      */
     virtual esp_err_t erase_config();
 
+    /** True once any configuration of this service has been stored in NVS. */
+    bool has_stored_config() const;
+
 protected:
     ServiceMode mode_ = ServiceMode::Manual;
     bool ran_once_    = false;   // for Once

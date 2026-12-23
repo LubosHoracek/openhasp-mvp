@@ -158,6 +158,15 @@ esp_err_t HaspService::nvs_erase_key(const char* key) const
     return err;
 }
 
+bool HaspService::has_stored_config() const
+{
+    // The namespace only exists after the first key has been written to it.
+    nvs_handle_t h;
+    if (nvs_open(name(), NVS_READONLY, &h) != ESP_OK) return false;
+    nvs_close(h);
+    return true;
+}
+
 esp_err_t HaspService::erase_config()
 {
     nvs_handle_t h;

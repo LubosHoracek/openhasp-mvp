@@ -5,8 +5,12 @@
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_system.h"
 #include "esp_wifi.h"
 #include "nvs_flash.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #include <cstring>
 static const char *TAG = "HASP_WIFI";
@@ -136,6 +140,11 @@ esp_err_t HaspWifi::set_config(JsonObjectConst obj)
     // Prefer the nested object if it exists.
     JsonObjectConst wifi = obj[name()] | obj;  // fallback to obj itself
 
+    // Keep the working credentials until the new ones have proven themselves
+    std::string old_ssid, old_password;
+    nvs_get_string("ssid", old_ssid);
+    nvs_get_string("password", old_password);
+
     if (wifi["ssid"].is<const char *>()) {
         ssid_ = wifi["ssid"].as<std::string>();
         nvs_set_string("ssid", ssid_);
@@ -146,6 +155,19 @@ esp_err_t HaspWifi::set_config(JsonObjectConst obj)
         if (pw != "******") {  // only set when it really changed
             password_ = pw;
             nvs_set_string("password", password_);
+        }
+    }
+
+    std::string new_ssid, new_password;
+    nvs_get_string("ssid", new_ssid);
+    nvs_get_string("password", new_password);
+    if (!old_ssid.empty() && (new_ssid != old_ssid || new_password != old_password)) {
+        bool pending = false;
+        nvs_get_bool("trial", pending);
+        if (!pending) {  // a pending trial already holds the last working credentials
+            nvs_set_string("prev_ssid", old_ssid);
+            nvs_set_string("prev_password", old_password);
+            nvs_set_bool("trial", true);
         }
     }
 
@@ -239,6 +261,8 @@ esp_err_t HaspWifi::start_backend()
         }
     }
 
+    start_trial_if_pending();
+
     err = apply_and_connect();
     if (err != ESP_OK)
         return err;
@@ -248,6 +272,46 @@ esp_err_t HaspWifi::start_backend()
 
     log_memory();
     return ESP_OK;
+}
+
+void HaspWifi::start_trial_if_pending()
+{
+    bool pending = false;
+    if (nvs_get_bool("trial", pending) != ESP_OK || !pending)
+        return;
+
+    ESP_LOGW(TAG, "Trying new WiFi credentials for '%s'", ssid_.c_str());
+    // Writes NVS, so the stack must be in internal RAM (xTaskCreate default)
+    if (xTaskCreate(trial_task, "wifi_trial", 4096, this, 3, nullptr) != pdPASS)
+        ESP_LOGE(TAG, "Could not start WiFi trial task");
+}
+
+void HaspWifi::trial_task(void *arg)
+{
+    auto *self = static_cast<HaspWifi *>(arg);
+    constexpr int TIMEOUT_S = 90;
+
+    for (int i = 0; i < TIMEOUT_S * 2 && !self->connected_; ++i)
+        vTaskDelay(pdMS_TO_TICKS(500));
+
+    if (self->connected_) {
+        ESP_LOGI(TAG, "New WiFi credentials work");
+        self->nvs_set_bool("trial", false);
+        self->nvs_erase_key("prev_ssid");
+        self->nvs_erase_key("prev_password");
+    } else {
+        std::string ssid, password;
+        self->nvs_get_string("prev_ssid", ssid);
+        self->nvs_get_string("prev_password", password);
+        ESP_LOGE(TAG, "No connection after %d s, going back to '%s'", TIMEOUT_S, ssid.c_str());
+        if (!ssid.empty()) {
+            self->nvs_set_string("ssid", ssid);
+            self->nvs_set_string("password", password);
+        }
+        self->nvs_set_bool("trial", false);
+        esp_restart();
+    }
+    vTaskDelete(nullptr);
 }
 
 esp_err_t HaspWifi::apply_and_connect()

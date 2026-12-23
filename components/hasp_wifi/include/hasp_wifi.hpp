@@ -42,4 +42,9 @@ private:
 
     esp_err_t load_from_nvs();          // fill ssid_/password_/hostname_
     esp_err_t apply_and_connect();      // set config + connect
+
+    // New credentials are on trial until they connect once; otherwise the
+    // previous ones are restored, so a typo cannot lock the user out.
+    void start_trial_if_pending();
+    static void trial_task(void* arg);
 };

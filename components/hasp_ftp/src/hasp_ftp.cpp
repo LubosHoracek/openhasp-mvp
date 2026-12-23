@@ -53,12 +53,51 @@ HaspFtp::~HaspFtp()
 }
 
 // ---------------------------------------------------------------------------
+// Config
+// ---------------------------------------------------------------------------
+bool HaspFtp::isEnabled() const
+{
+    bool enabled = false;
+    nvs_get_bool("enabled", enabled);
+    return enabled;
+}
+
+esp_err_t HaspFtp::get_config(JsonObject obj) const
+{
+    JsonObject ftp = obj[name()].to<JsonObject>();
+    ftp["enabled"] = isEnabled();
+    ftp["running"] = isRunning();
+    return ESP_OK;
+}
+
+esp_err_t HaspFtp::set_config(JsonObjectConst obj)
+{
+    JsonVariantConst enabled = obj[name()]["enabled"];
+    if (!enabled.is<bool>())
+        return ESP_OK;
+
+    const esp_err_t err = nvs_set_bool("enabled", enabled.as<bool>());
+    if (!enabled.as<bool>())
+        stop_backend();  // even if the setting could not be stored
+    else if (err == ESP_OK)
+        return start_backend();
+    return err;
+}
+
+// ---------------------------------------------------------------------------
 // Start / Stop
 // ---------------------------------------------------------------------------
 esp_err_t HaspFtp::start_backend()
 {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (server_)
         return ESP_OK;
+
+    if (!isEnabled())
+    {
+        ESP_LOGI(TAG, "FTP is switched off");
+        return ESP_OK;
+    }
 
     log_memory();
 
@@ -80,10 +119,14 @@ esp_err_t HaspFtp::start_backend()
     {
         ESP_LOGE(TAG, "simple_ftp_start failed: %s", esp_err_to_name(err));
         // Release the half-created server so isRunning() is false and a later retry can work
-        simple_ftp_stop(server_);
+        simple_ftp_destroy(server_);
         server_ = nullptr;
         return err;
     }
+
+    // The library cannot be stopped safely before its task has started running
+    for (int i = 0; i < 100 && !simple_ftp_is_running(server_); i++)
+        vTaskDelay(pdMS_TO_TICKS(10));
 
     ESP_LOGI(TAG, "FTP server started on port 21");
     log_memory();
@@ -92,10 +135,21 @@ esp_err_t HaspFtp::start_backend()
 
 esp_err_t HaspFtp::stop_backend()
 {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!server_)
         return ESP_OK;
 
     simple_ftp_stop(server_);
+    if (simple_ftp_is_running(server_))
+    {
+        // Still busy with a transfer. It ends by itself; freeing it now would crash.
+        ESP_LOGW(TAG, "FTP server is slow to stop, not releasing its memory");
+    }
+    else
+    {
+        vTaskDelay(pdMS_TO_TICKS(50));  // the task touches its handle once more on exit
+        simple_ftp_destroy(server_);
+    }
     server_ = nullptr;
     ESP_LOGI(TAG, "FTP server stopped");
     return ESP_OK;
